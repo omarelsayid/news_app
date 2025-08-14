@@ -7,7 +7,10 @@ import 'package:news_app/features/daliy_news/presentation/pages/daliy_news.dart'
 import 'package:news_app/injection_container.dart';
 
 void main() async {
-  initializeDependencies();
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initializeDependencies();
+
   runApp(const MyApp());
 }
 

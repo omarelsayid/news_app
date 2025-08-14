@@ -1,10 +1,12 @@
+import 'package:floor/floor.dart';
 import 'package:news_app/features/daliy_news/domain/entities/article_entity.dart';
 
+@Entity(tableName: 'articles', primaryKeys: ['id'])
 class AtricleModel extends ArticleEntity {
   final String? sourceId;
   final String? sourceName;
 
-  AtricleModel({
+  const AtricleModel({
     this.sourceId,
     this.sourceName,
     int? id, // if you don't really have this, you might remove it entirely
@@ -38,6 +40,20 @@ class AtricleModel extends ArticleEntity {
       publishedAt: json['publishedAt'] ?? '',
       content: json['content'] ?? '',
       author: json['author'] ?? '',
+    );
+  }
+  factory AtricleModel.fromEntity(ArticleEntity entity) {
+    return AtricleModel(
+      sourceId: entity.id.toString(),
+      sourceName: entity.author,
+      id: entity.id,
+      title: entity.title,
+      description: entity.description,
+      url: entity.url,
+      urlToImage: entity.urlToImage,
+      publishedAt: entity.publishedAt,
+      content: entity.content,
+      author: entity.author,
     );
   }
 }

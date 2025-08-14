@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/features/daliy_news/data/models/atricle_model.dart';
+import 'package:news_app/features/daliy_news/presentation/cubit/article/local/local_article_bloc.dart';
 import 'package:news_app/features/daliy_news/presentation/pages/article_details_vew.dart';
+import 'package:news_app/injection_container.dart';
 
 class ArticleListTile extends StatelessWidget {
   final AtricleModel article;
@@ -18,7 +21,10 @@ class ArticleListTile extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => ArticleDetailsView(article: article),
+              builder: (_) => BlocProvider<LocalArticleBloc>(
+                create: (context) => sl.get<LocalArticleBloc>(),
+                child: ArticleDetailsView(article: article),
+              ),
             ),
           );
         },

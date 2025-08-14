@@ -1,6 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/features/daliy_news/data/models/atricle_model.dart';
+import 'package:news_app/features/daliy_news/presentation/cubit/article/local/local_articel_event.dart';
+import 'package:news_app/features/daliy_news/presentation/cubit/article/local/local_article_bloc.dart';
 
 class ArticleDetailsView extends StatelessWidget {
   final AtricleModel article;
@@ -94,6 +97,20 @@ class ArticleDetailsView extends StatelessWidget {
               ),
           ],
         ),
+      ),
+
+      /// Floating Action Button to Save Article
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          context.read<LocalArticleBloc>().add(SaveArticleEvent(article));
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Article saved successfully"),
+              duration: Duration(seconds: 2),
+            ),
+          );
+        },
+        child: const Icon(Icons.bookmark_add),
       ),
     );
   }
