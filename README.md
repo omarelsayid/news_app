@@ -1,16 +1,31 @@
-# news_app
+📰 Daily News App
 
-A new Flutter project.
+The Daily News App is a Flutter application designed to deliver the latest news with a clean, scalable, and maintainable architecture.
 
-## Getting Started
+🛠 Tech & Architecture
 
-This project is a starting point for a Flutter application.
+Flutter – For building a fast, responsive, and cross-platform UI.
 
-A few resources to get you started if this is your first Flutter project:
+MVVM (Model-View-ViewModel) – To clearly separate UI logic from business logic.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Clean Architecture – Ensuring a modular, testable, and maintainable codebase.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+SOLID Principles – Applied to achieve robust and extendable design.
+
+Design Patterns –
+
+Repository Pattern – To abstract data sources and provide a clean API for the rest of the app.
+
+Dependency Injection (DI) – Implemented with GetIt for easy service and object management.
+
+API Communication – Using Retrofit to handle HTTP requests and parse JSON efficiently.
+
+📌 Features
+
+Fetch and display the latest articles from a remote API.
+
+Organized news list with smooth scrolling.
+
+Loading and error states handled gracefully.
+
+Modular code that’s easy to maintain and extend.
